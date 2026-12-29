@@ -15,8 +15,8 @@ import java.util.concurrent.CountDownLatch;
  */
 public class StrategyRunner {
 
-    private static final String DEFAULT_JNLP =
-            "https://www.dukascopy.com/client/demo/jclient/jforex.jnlp";
+    private static final String DEFAULT_JNLP = "http://platform.dukascopy.com/demo_3/jforex_3.jnlp";
+         //   "https://www.dukascopy.com/client/demo/jclient/jforex.jnlp";
 
     public static void main(String[] args) throws Exception {
         String username = requiredEnv("JFOREX_USERNAME");
