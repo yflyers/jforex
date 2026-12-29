@@ -1,5 +1,6 @@
 import com.dukascopy.api.system.IClient;
-import com.dukascopy.api.system.IClientFactory;
+//import com.dukascopy.api.system.IClientFactory;
+import com.dukascopy.api.system.ClientFactory;
 
 import java.util.concurrent.CountDownLatch;
 
@@ -23,7 +24,8 @@ public class StrategyRunner {
         String jnlp = System.getenv().getOrDefault("JFOREX_JNLP", DEFAULT_JNLP);
 
         System.out.println("[Runner] Connecting to JForex (" + jnlp + ") as " + username);
-        IClient client = IClientFactory.getDefaultInstance();
+      //  IClient client = IClientFactory.getDefaultInstance();
+        IClient client = ClientFactory.getDefaultInstance();
         client.connect(jnlp, username, password); // متد synchronous — تا لاگین منتظر می‌ماند
         System.out.println("[Runner] Connected. Starting TickExporter...");
 
@@ -34,7 +36,8 @@ public class StrategyRunner {
         done.await(); // TickExporter در onStop() آن را آزاد می‌کند
 
         System.out.println("[Runner] Strategy finished. Disconnecting...");
-        client.stop();
+        client.disconnect();
+//        client.stop();
         System.out.println("[Runner] Done.");
         System.exit(0);
     }
